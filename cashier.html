@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDV Web - Caixa</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="login-overlay" class="modal-overlay" style="display: none;">
+    <div class="login-container">
+        <h2>Acesso ao Painel</h2>
+        <div class="form-cliente">
+            <div class="form-group">
+                <label for="login-usuario">Usuário</label>
+                <input type="text" id="login-usuario" value="admin">
+            </div>
+            <div class="form-group">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha">
+            </div>
+            <button id="login-btn" class="btn btn-success">Entrar</button>
+            <p id="login-error-message" style="color: var(--danger-color); margin-top: 10px; text-align: center; height: 1em;"></p>
+        </div>
+    </div>
+</div>
+<header class="main-header">
+        <h1>PDV System</h1>
+        <nav id="main-nav">
+            <a href="index.html">Vendas</a>
+            <a href="products.html">Produtos</a>
+            <a href="pedidos.html">Pedidos</a>
+            <a href="cashier.html" class="active">Caixa</a>
+            <a href="expenses.html">Despesas</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Caixa e Relatórios</h2>
+        <div class="toolbar">
+            <div class="tabs">
+                <button class="tab-btn active" data-period="day">Hoje</button>
+                <button class="tab-btn" data-period="week">Semana</button>
+                <button class="tab-btn" data-period="month">Mês</button>
+            </div>
+            <button id="close-cashier-btn" class="btn btn-success">Fechar Caixa do Dia</button>
+        </div>
+        <div class="table-container">
+            <table id="sales-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Mesa/Cliente</th>
+                        <th>Total</th>
+                        <th>Pagamento</th>
+                        <th>Status</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+         <div class="summary-total">
+            <h3>Total Pago: <span id="total-paid-label">R$ 0,00</span></h3>
+        </div>
+    </main>
+
+    <div id="payment-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content small">
+            <h3>Registrar Pagamento</h3>
+            <p>Venda ID: <span id="payment-sale-id"></span></p>
+            <p>Total: <span id="payment-sale-total"></span></p>
+            <div class="payment-options">
+                <button class="btn" data-method="Dinheiro">Dinheiro</button>
+                <button class="btn" data-method="Pix">Pix</button>
+                <button class="btn" data-method="Débito">Débito</button>
+                <button class="btn" data-method="Crédito">Crédito</button>
+            </div>
+            <div class="modal-actions">
+                 <button type="button" id="cancel-payment-btn" class="btn btn-danger">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="assets/main.js"></script>
+</body>
+</html>

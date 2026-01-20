@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Fiscal</title>
+    <style>
+        /* Estilo para simular impressora térmica */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto Mono', 'Courier New', Courier, monospace;
+            font-size: 10px; /* Fonte pequena, típica de cupom */
+            color: #000;
+            background-color: #fff;
+            margin: 0;
+            padding: 10px;
+            width: 280px; /* Largura similar a uma bobina de 80mm */
+        }
+        .cupom {
+            width: 100%;
+        }
+        .center {
+            text-align: center;
+        }
+        .bold {
+            font-weight: 700;
+        }
+        hr.dashed {
+            border-top: 1px dashed #000;
+            margin: 8px 0;
+        }
+        .header-info p {
+            margin: 2px 0;
+        }
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        .item-table thead {
+            font-weight: bold;
+        }
+        .item-table td {
+            padding: 1px 0;
+        }
+        .item-table .col-desc {
+            width: 130px;
+        }
+        .item-table .col-qtd, .item-table .col-un, .item-table .col-vl-un {
+            width: 40px;
+            text-align: right;
+        }
+        .item-table .col-vl-total {
+            width: 50px;
+            text-align: right;
+        }
+        .totals-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 0;
+        }
+        .totals-section span {
+             font-weight: bold;
+        }
+        .qr-code {
+            max-width: 150px;
+            margin: 10px auto;
+            display: block;
+        }
+        .footer p {
+            margin: 2px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="cupom" id="cupom-content">
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const saleDataString = sessionStorage.getItem('notaFiscalData');
+            if (!saleDataString) {
+                document.body.innerHTML = '<h1>Erro: Dados da venda não encontrados.</h1>';
+                return;
+            }
+
+            const saleData = JSON.parse(saleDataString);
+            const cupomContent = document.getElementById('cupom-content');
+
+            // --- FUNÇÃO PARA FORMATAR MOEDA ---
+            const formatCurrency = (value) => {
+                if (isNaN(parseFloat(value))) return '0,00';
+                return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+            };
+
+            // --- MONTAGEM DOS ITENS DA VENDA ---
+            let itemsHtml = '';
+            let totalItemsCount = 0;
+            if (saleData.items && Array.isArray(saleData.items)) {
+                saleData.items.forEach((item, index) => {
+                    const qty = parseFloat(item.quantidade);
+                    const unitPrice = parseFloat(item.preco_unitario);
+                    const total = qty * unitPrice;
+                    totalItemsCount += qty;
+
+                    itemsHtml += `
+                        <tr>
+                            <td colspan="5">${(index + 1).toString().padStart(3, '0')} 000000000000 ${item.produto_nome}</td>
+                        </tr>
+                        <tr>
+                            <td class="col-desc"></td>
+                            <td class="col-qtd">${qty.toFixed(3).replace('.',',')}</td>
+                            <td class="col-un">${item.vendido_por_quilo == 1 ? 'KG' : 'UN'}</td>
+                            <td class="col-vl-un">${formatCurrency(unitPrice)}</td>
+                            <td class="col-vl-total">${formatCurrency(total)}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // --- CONTEÚDO HTML DO CUPOM ---
+            cupomContent.innerHTML = `
+                <div class="header-info center">
+                    <p class="bold"></p>
+                    <p>CNPJ: </p>
+                    <p></p>
+                    <p></p>
+                </div>
+                <hr class="dashed">
+                <div class="center bold">
+                    <p>DANFE NFC-e - Documento Auxiliar da Nota Fiscal de Consumidor Eletrônica</p>
+                    <p>NÃO PERMITE APROVEITAMENTO DE CRÉDITO DE ICMS</p>
+                    <p style="font-size: 11px;">** COMPROVANTE SEM VALOR FISCAL **</p>
+                </div>
+
+                <table class="item-table">
+                    <thead>
+                        <tr>
+                            <td class="col-desc">Item EAN Descrição</td>
+                            <td class="col-qtd">Qtde</td>
+                            <td class="col-un">Un</td>
+                            <td class="col-vl-un">Vl Unit</td>
+                            <td class="col-vl-total">Vl Total</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${itemsHtml}
+                    </tbody>
+                </table>
+                <hr class="dashed">
+
+                <div class="totals-section">
+                    <span>Qtd Total de Itens</span>
+                    <span>${totalItemsCount.toFixed(2).replace('.',',')}</span>
+                </div>
+                <div class="totals-section">
+                    <span>VALOR TOTAL R$</span>
+                    <span>${formatCurrency(saleData.total)}</span>
+                </div>
+                 <div class="totals-section">
+                    <span>DESCONTO R$</span>
+                    <span>0,00</span>
+                </div>
+                <hr class="dashed">
+                <div class="totals-section">
+                    <span>FORMA PAGAMENTO</span>
+                    <span>${saleData.forma_pagamento || 'Dinheiro'}</span>
+                </div>
+                <div class="totals-section">
+                    <span>VALOR PAGO R$</span>
+                    <span>${formatCurrency(saleData.total)}</span>
+                </div>
+                <hr class="dashed">
+
+                <div class="center footer">
+                    <p>Consulte pela Chave de Acesso em http://www.nfe.fazenda.gov.br</p>
+                    <p class="bold">CHAVE DE ACESSO (Simulação)</p>
+                    <p>4125 0900 0000 0001 0055 0010 0000 ${saleData.id.toString().padStart(6, '0')} 1234 5678 9</p>
+
+                    <p class="bold" style="margin-top:10px;">CONSUMIDOR NÃO INFORMADO</p>
+
+                    <p style="margin-top:10px;">Consulta via leitor de QR Code</p>
+                    <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com/Matheus-Schmidt" alt="QR Code">
+                    
+                    <p class="bold" style="margin-top:10px;">Protocolo de Autorização (Simulação):</p>
+                    <p>141000000${saleData.id.toString().padStart(6, '0')}</p>
+                    
+                    <p class="bold" style="margin-top:15px;">OBRIGADO!</p>
+                </div>
+                 <hr class="dashed">
+                 <div class="footer center">
+                     <p>PDV Schmidt v1.0.0</p>
+                     <p>CX:1 COO:${saleData.id.toString().padStart(6, '0')} LJ:01 Oper:Admin</p>
+                 </div>
+            `;
+            
+            // Imprime e fecha a janela
+            setTimeout(() => {
+                window.print();
+                window.close();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

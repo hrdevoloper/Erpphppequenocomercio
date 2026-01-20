@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PDV System</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <h2>PDV System</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required value="admin@sistema.com">
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" required value="admin">
+            </div>
+            <button type="submit" class="btn">Entrar</button>
+            <p id="error-message" style="color: var(--danger-color); margin-top: 10px; text-align: center; height: 1em;"></p>
+        </form>
+    </div>
+
+    <script src="assets/main.js"></script>
+
+</body>
+</html>

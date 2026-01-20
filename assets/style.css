@@ -1,0 +1,344 @@
+/* ========================================================== */
+/* ✨ PDV System - CSS Completo e Unificado ✨ */
+/* ========================================================== */
+
+/* --- VARIÁVEIS GLOBAIS DE DESIGN (TEMA ESCURO DO PAINEL) --- */
+:root {
+    /* Paleta de Cores */
+    --bg-main: #2B2B2B;
+    --bg-secondary: #3C3F41;
+    --bg-tertiary: #45494b;
+    --accent-blue: #3498DB;
+    --accent-blue-hover: #5DADE2;
+    --text-main: #F0F0F0;
+    --text-secondary: #A9A9A9;
+    --border-color: #555555;
+    --success-color: #27ae60;
+    --danger-color: #c0392b;
+    --warning-color: #f39c12;
+    
+    /* Consistência de Design */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --shadow-sm: 0 2px 5px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --transition-speed: 0.3s;
+}
+
+/* --- ANIMAÇÃO DE FADE-IN NO CARREGAMENTO --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ESTILOS GERAIS E RESET --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* O gradiente sutil aplica-se apenas ao painel escuro, não à loja */
+body:not(.store-page) {
+    background-image: linear-gradient(180deg, #3a3a3a 0%, var(--bg-main) 100%);
+}
+
+.container {
+    max-width: 1600px;
+    margin: 20px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* --- HEADER E NAVEGAÇÃO (PAINEL) --- */
+.main-header {
+    background-color: rgba(43, 43, 43, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky; top: 0; z-index: 100;
+}
+.main-header h1 { color: var(--text-main); font-size: 1.5rem; }
+.main-header nav { margin-top: 10px; width: 100%; text-align: center; }
+.main-header nav a {
+    color: var(--text-secondary); text-decoration: none;
+    margin: 0 10px; padding: 8px 12px;
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-speed) ease; font-weight: 500;
+}
+.main-header nav a:hover, .main-header nav a.active {
+    background-color: var(--accent-blue); color: white;
+    transform: translateY(-2px);
+}
+
+/* --- COMPONENTES GERAIS (Botões, Inputs, Tabelas) --- */
+button, .btn {
+    border: none; padding: 12px 22px;
+    border-radius: var(--border-radius-md); font-weight: bold;
+    cursor: pointer; font-size: 1rem;
+    transition: all var(--transition-speed) ease; box-shadow: var(--shadow-sm);
+}
+button:hover, .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+button:active, .btn:active { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn { background-color: var(--accent-blue); color: white; }
+.btn:hover { background-color: var(--accent-blue-hover); }
+.btn-success { background-color: var(--success-color); color: white; }
+.btn-success:hover { background-color: #2ecc71; }
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-danger:hover { background-color: #e74c3c; }
+.btn-warning { background-color: var(--warning-color); color: white; }
+.btn-warning:hover { background-color: #f1c40f; }
+
+input, select, textarea {
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 12px;
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: all var(--transition-speed) ease;
+    font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+}
+
+.table-container {
+    max-height: 70vh; overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    margin-top: 20px;
+    background-color: var(--bg-secondary);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border-color); }
+th { background-color: var(--bg-tertiary); font-weight: 600; position: sticky; top: 0; z-index: 10;}
+tbody tr { transition: background-color var(--transition-speed) ease; }
+tbody tr:hover { background-color: var(--bg-tertiary); }
+tbody tr.clickable { cursor: pointer; }
+td .actions { display: flex; gap: 5px; }
+
+/* --- PAINÉIS E CARDS (PAINEL) --- */
+.product-list-panel, .cart-panel, .kpi-card, .chart-container, .modal-content,
+.order-list-panel, .order-details-panel {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    padding: 25px;
+}
+.kpi-card { border-left: 5px solid var(--accent-blue); }
+
+/* --- MODAIS GERAIS --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+.modal-content h3 { margin-bottom: 20px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.form-group-checkbox { display: flex; align-items: center; gap: 10px; margin: 20px 0; }
+.modal-actions { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+
+/* --- ESTILOS ESPECÍFICOS DO PAINEL DE CONTROLE --- */
+.pos-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; height: calc(100vh - 150px); }
+.order-dashboard-container { display: grid; grid-template-columns: 350px 1fr; gap: 20px; height: calc(100vh - 150px); }
+#cart-total { font-size: 2rem; font-weight: 600; margin-bottom: 15px; }
+.order-list-panel, .order-details-panel { display: flex; flex-direction: column; }
+.order-queue { overflow-y: auto; padding-right: 10px; margin-top: 15px; flex-grow: 1; }
+.order-card { background-color: var(--bg-tertiary); padding: 15px; border-radius: var(--border-radius-sm); margin-bottom: 10px; border-left: 5px solid var(--warning-color); cursor: pointer; transition: all 0.2s ease; }
+.order-card:hover { transform: scale(1.03); border-color: var(--accent-blue); }
+.order-card.selected { border-color: var(--accent-blue); background-color: #4a545c; }
+.order-card h4 { font-size: 1.1rem; margin-bottom: 5px; }
+.order-card h4 span { font-size: 0.9rem; color: var(--text-secondary); font-weight: normal; }
+.order-card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.9em; color: var(--text-secondary); }
+.order-card .total { font-weight: bold; color: var(--success-color); font-size: 1.1em; }
+.status-novo { border-left-color: var(--success-color); }
+.status-em-preparo { border-left-color: var(--warning-color); }
+.status-pronto-para-entrega, .status-saiu-para-entrega { border-left-color: var(--accent-blue); }
+.status-finalizado, .status-cancelado { border-left-color: var(--text-secondary); opacity: 0.7; }
+#order-details-content .details-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; }
+#order-details-content h3 { font-size: 1.5rem; }
+#order-details-content .item-list { flex-grow: 1; overflow-y: auto; margin-bottom: 20px; }
+#order-details-content .status-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+
+/* ========================================================== */
+/* ✨ --- ESTILOS ESPECÍFICOS PARA A LOJA ONLINE --- ✨ */
+/* ========================================================== */
+body.store-page {
+    background-color: #f7f7f7;
+    background-image: none;
+    color: #3e3e3e;
+}
+
+/* Header da Loja */
+.store-page .store-header {
+    width: 100%;
+    position: relative;
+    background: none;
+    backdrop-filter: none;
+    border: none;
+    padding: 0;
+    z-index: 1;
+}
+.store-page .store-banner {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+.store-page .store-info {
+    position: relative;
+    margin: -50px auto 0 auto;
+    background-color: #fff;
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    max-width: 90%;
+    width: 800px; /* Largura máxima para o card de info */
+}
+.store-page .store-logo {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    margin-right: 15px;
+    box-shadow: var(--shadow-sm);
+}
+.store-page .store-info h1 { font-size: 1.5rem; margin: 0; color: #333; }
+.store-page .store-info p { color: #717171; font-size: 0.9rem; margin: 0; }
+
+/* Conteúdo da Loja */
+.store-page .menu-container {
+    max-width: 800px;
+    margin: 20px auto;
+}
+.store-page .menu-container input {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    color: #333;
+}
+.store-page .menu-category h2 {
+    font-size: 1.4rem; color: #333;
+    margin: 30px 0 15px 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.store-page .product-list-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 5px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.store-page .product-list-item:hover { background-color: #fafafa; }
+.store-page .product-info h4 { font-size: 1.1rem; margin: 0 0 5px 0; color: #333; }
+.store-page .product-info .product-desc { font-size: 0.9rem; color: #717171; margin-bottom: 10px; }
+.store-page .product-info .product-price { font-size: 1rem; font-weight: 600; color: #333; }
+.store-page .product-image {
+    width: 100px; height: 100px;
+    object-fit: cover;
+    border-radius: var(--border-radius-md);
+    margin-left: 15px;
+}
+
+/* Botão Flutuante e Modal do Carrinho */
+.store-page .cart-fab {
+    position: fixed; bottom: 20px; right: 20px;
+    background-color: #ea1d2c;
+    color: white; padding: 12px 20px;
+    border-radius: 50px; display: flex;
+    align-items: center; gap: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    cursor: pointer; font-weight: bold; z-index: 999;
+}
+.store-page .cart-fab .cart-item-count {
+    background-color: white; color: #ea1d2c;
+    border-radius: 50%; font-size: 0.8rem;
+    width: 20px; height: 20px;
+    display: flex; justify-content: center; align-items: center;
+}
+.store-page .modal-content {
+    background-color: #fff; color: #333;
+}
+.store-page .modal-cart { max-height: 80vh; display: flex; flex-direction: column; }
+.store-page .modal-cart .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
+.store-page .close-btn { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #777; }
+.store-page .modal-cart .cart-items-container { flex-grow: 1; overflow-y: auto; padding: 15px; }
+.store-page .cart-item-ifood { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 10px 0; }
+.store-page .cart-item-ifood .item-qty { font-weight: bold; }
+.store-page .cart-item-ifood .item-name { text-align: left; }
+.store-page .remove-item-btn { background: none; border: none; font-size: 1.2rem; color: #777; cursor: pointer; }
+.store-page .modal-cart .cart-summary { padding: 15px; border-top: 1px solid #eee; }
+.store-page .summary-line { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.store-page .summary-line.total { font-weight: bold; font-size: 1.2rem; }
+.store-page .modal-cart .btn-success { width: 100%; background-color: #ea1d2c; }
+.store-page .modal-cart .btn-success:hover { background-color: #c31722; }
+.store-page input, .store-page textarea {
+    background-color: #f7f7f7; border-color: #ddd; color: #333;
+}
+
+/* ========================================================== */
+/* ✨ --- MEDIA QUERIES GERAIS --- ✨ */
+/* ========================================================== */
+@media (min-width: 769px) {
+    .main-header nav { width: auto; margin-top: 0; }
+}
+@media (max-width: 768px) {
+    .container { padding: 0 10px; }
+    h2 { font-size: 1.5rem; }
+    .pos-container, .charts-grid, .order-dashboard-container { grid-template-columns: 1fr; height: auto; gap: 15px; }
+    .toolbar { flex-direction: column; gap: 10px; align-items: stretch; }
+    .toolbar .btn, #finalize-sale-btn { width: 100%; }
+    
+    /* Tabelas responsivas (APENAS para o painel, não para a loja) */
+    body:not(.store-page) table thead { display: none; }
+    body:not(.store-page) table,
+    body:not(.store-page) tbody,
+    body:not(.store-page) tr,
+    body:not(.store-page) td { display: block; width: 100%; }
+    
+    body:not(.store-page) tr {
+        border-radius: var(--border-radius-md); margin-bottom: 15px;
+        border: 1px solid var(--border-color); padding: 10px;
+        transition: all var(--transition-speed) ease;
+    }
+    body:not(.store-page) tr:hover { border-color: var(--accent-blue); transform: scale(1.02); }
+    body:not(.store-page) td {
+        text-align: right; padding-left: 50%;
+        position: relative; border-bottom: 1px solid var(--border-color);
+    }
+    body:not(.store-page) td:last-child { border-bottom: none; }
+    body:not(.store-page) td::before {
+        content: attr(data-label);
+        position: absolute; left: 10px; width: calc(50% - 20px);
+        text-align: left; font-weight: 600; color: var(--text-secondary);
+    }
+
+    #products-crud-table td:nth-of-type(1)::before { content: 'Imagem'; }
+    #products-crud-table td:nth-of-type(2)::before { content: 'Nome'; }
+    #products-crud-table td:nth-of-type(3)::before { content: 'Categoria'; }
+    #products-crud-table td:nth-of-type(4)::before { content: 'Venda'; }
+    #products-crud-table td:nth-of-type(5)::before { content: 'Estoque'; }
+    #products-crud-table td:nth-of-type(6)::before { content: 'Ações'; }
+    
+    #sales-table td:nth-of-type(1)::before { content: 'ID'; }
+    #sales-table td:nth-of-type(2)::before { content: 'Cliente'; }
+    /* ... e assim por diante para outras tabelas do painel */
+    
+    body:not(.store-page) td .actions { justify-content: flex-end; }
+
+    /* Ajustes para a loja no mobile */
+    .store-page .store-info { flex-direction: column; text-align: center; }
+    .store-page .store-logo { margin-right: 0; margin-bottom: 10px; }
+}
